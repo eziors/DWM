@@ -12,7 +12,7 @@ html, body, #root {
 }
 
 body {
-  background: #000 url('./assets/background.jpg') no-repeat;
+  background: linear-gradient(135deg, #1e1e2f, #29293d);
   background-size: cover;
   -webkit-font-smoothing: antialiased !important;
 }

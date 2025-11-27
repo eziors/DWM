@@ -20,7 +20,7 @@ const io = socketio(server);
 // I removed my code because I noticed that some users who were forking my repository ended up polluting the database with testing.
 // Learn about how to create a MongoDB Cluster and connect get the connect code in https://docs.atlas.mongodb.com/connect-to-cluster/
 
-mongoose.connect('mongodb+srv://omnistack:omnistack@omnistack-dnpes.mongodb.net/omnistack?retryWrites=true&w=majority', {
+mongoose.connect('mongodb://127.0.0.1:27017/aircnc', {
     useNewUrlParser: true, // Silencia o erro do MongoDB
     useUnifiedTopology: true, // Silencia o erro do MongoDB
 })
@@ -45,7 +45,10 @@ app.use(express.json());
 app.use('/files', express.static(path.resolve(__dirname, '..', 'uploads')));
 app.use(routes);
 
-server.listen(3333);
+server.listen(3333, () => {
+  console.log("🔥 Server running on port 3333");
+});
+
 
 // GET, POST, PUT, DELETE
 
